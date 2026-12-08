@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "BridgeAnalysisRecord": {
+      "title": "BridgeAnalysisRecord",
+      "description": "Saved Bridge clarity, document, decision, or transcription record owned by a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["clarity", "decision", "document", "transcription"],
+          "description": "Bridge workflow mode that produced this entry."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short heading for the analysis."
+        },
+        "promptPreview": {
+          "type": "string",
+          "description": "Short preview of the user's input or file name."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Plain-language explanation or transcription text."
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "not_applicable"],
+          "description": "Urgency assessment when applicable."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ENGLISH", "TELUGU", "HINDI", "TAMIL"],
+          "description": "Selected response language."
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Optional calibrated yes/no/uncertain verdict for Decision mode."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Optional 0-100 rubric score for Decision mode."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Practical next steps."
+        },
+        "facts": {
+          "type": "array",
+          "description": "Observed facts."
+        },
+        "questions": {
+          "type": "array",
+          "description": "Open questions or uncertainties."
+        },
+        "groundingSources": {
+          "type": "array",
+          "description": "Optional Search or Maps grounding source labels/URLs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "title",
+        "promptPreview",
+        "summary",
+        "urgency",
+        "language",
+        "steps",
+        "facts",
+        "questions",
+        "groundingSources",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BridgeChatMessage": {
+      "title": "BridgeChatMessage",
+      "description": "Single message in the user's multi-turn Gemini chatbot thread.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role in conversation."
+        },
+        "content": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "modelTier": {
+          "type": "string",
+          "enum": ["fast", "balanced", "deep"],
+          "description": "Selected Gemini reasoning tier."
+        },
+        "searchGrounded": {
+          "type": "boolean",
+          "description": "Whether Google Search grounding was enabled."
+        },
+        "mapsGrounded": {
+          "type": "boolean",
+          "description": "Whether Google Maps grounding was enabled."
+        },
+        "groundingSources": {
+          "type": "array",
+          "description": "Verified grounding citations returned by the model."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "content",
+        "modelTier",
+        "searchGrounded",
+        "mapsGrounded",
+        "groundingSources",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/BridgeAnalysisRecord" },
+      "description": "Per-user saved clarity analyses, document summaries, decision checks, and audio transcriptions."
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/BridgeChatMessage" },
+      "description": "Per-user multi-turn Gemini chatbot messages."
+    }
+  }
+}

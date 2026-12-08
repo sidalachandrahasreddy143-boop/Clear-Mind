@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">ClearMind</string>
+    <string name="cd_bridge_logo">ClearMind emblem</string>
+    <string name="cd_open_settings">Open ClearMind settings and configuration</string>
+    <string name="cd_brain_backdrop">Subtle creamy brown and ivory brain illustration in the background</string>
+    <string name="cd_selected_photo">Selected photo preview</string>
+    <string name="cd_remove_photo">Remove attached photo</string>
+    <string name="cd_remove_audio">Remove recorded voice note</string>
+    <string name="cd_remove_document">Remove attached document</string>
+    <string name="cd_close_settings">Close settings</string>
+    <string name="cd_sign_out">Sign out of Google account</string>
+    <string name="cd_generated_image">Generated image preview</string>
+    <string name="cd_close_camera">Close camera</string>
+    <string name="cd_capture_photo">Take photo</string>
+    <string name="cd_switch_camera">Switch front or back camera</string>
+    <string name="cd_toggle_flash">Toggle camera flash</string>
+</resources>

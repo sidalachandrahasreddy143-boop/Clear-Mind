@@ -1,0 +1,6 @@
+{
+  "name": "ClearMind",
+  "description": "Turn confusing situations, photos, documents, or voice notes into clear explanations and practical next steps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
