@@ -2,9 +2,7 @@
 
 **From concern to clarity.**
 
-ClearMind is a native Android application (Kotlin + Jetpack Compose + Material 3) designed in a **Creamy White & Strawberry** visual system with a blended neural brain background illustration, powered by **Firebase AI Logic**, **Google Sign-In**, **Firebase Firestore**, and **Google Gemini**.
-
-> **Hackathon Rule Reminder:** Before submitting or demonstrating this project at an in-person hackathon, **check the organizer’s rules** regarding prebuilt templates, SDKs, and external cloud services (such as Firebase AI Logic, Firebase Auth/Firestore, and Google Gemini).
+ClearMind is a native Android application (Kotlin + Jetpack Compose + Material 3) designed in a **Creamy White & Strawberry**.
 
 ---
 
